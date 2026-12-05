@@ -8,8 +8,8 @@ the Cursor plugin package.
 
 - Request every read scope the hosted server now uses: add `org_units:read`,
   `employers:read`, `working_patterns:read` and `documents:read`, so the
-  team, employer, working-pattern and document tools work in Cursor and Grok
-  Bot. Writes are unchanged: confirmed time-off actions only.
+  team, employer, working-pattern and document tools are no longer refused for
+  a missing scope. Writes are unchanged: confirmed time-off actions only.
 - Link HollyHR's terms of service from the README.
 
 ## 1.0.0 - 2026-09-21
