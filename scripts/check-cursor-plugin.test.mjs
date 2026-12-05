@@ -58,6 +58,36 @@ test("accepts the reviewed first-party package", async () => {
   assert.deepEqual(await validateCursorPlugin(root), []);
 });
 
+test("rejects scopes missing a read the hosted server uses", async () => {
+  const root = await fixture();
+  await mutateJson(root, "mcp.json", (value) => {
+    value.mcpServers.hollyhr.auth.scopes =
+      value.mcpServers.hollyhr.auth.scopes.filter(
+        (scope) => scope !== "org_units:read",
+      );
+  });
+  assert.ok(
+    (await validateCursorPlugin(root)).some((error) =>
+      error.includes("reviewed least-authority profile"),
+    ),
+  );
+});
+
+test("rejects a README without the terms of service link", async () => {
+  const root = await fixture();
+  const readmePath = path.join(root, "README.md");
+  const readme = await readFile(readmePath, "utf8");
+  await writeFile(
+    readmePath,
+    readme.replaceAll("https://www.hollyhr.com/terms", ""),
+  );
+  assert.ok(
+    (await validateCursorPlugin(root)).some((error) =>
+      error.includes("https://www.hollyhr.com/terms"),
+    ),
+  );
+});
+
 test("rejects credential-bearing MCP configuration", async () => {
   const root = await fixture();
   await mutateJson(root, "mcp.json", (value) => {

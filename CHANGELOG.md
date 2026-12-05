@@ -4,6 +4,14 @@ All notable changes to the public HollyHR MCP discovery package are recorded
 here. This repository follows [Semantic Versioning](https://semver.org/) for
 the Cursor plugin package.
 
+## 1.1.0 - 2026-12-05
+
+- Request every read scope the hosted server now uses: add `org_units:read`,
+  `employers:read`, `working_patterns:read` and `documents:read`, so the
+  team, employer, working-pattern and document tools work in Cursor and Grok
+  Bot. Writes are unchanged: confirmed time-off actions only.
+- Link HollyHR's terms of service from the README.
+
 ## 1.0.0 - 2026-09-21
 
 - Add the first-party HollyHR Cursor plugin manifest.

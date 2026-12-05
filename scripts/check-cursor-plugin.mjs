@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 const expected = Object.freeze({
   pluginName: "hollyhr",
   displayName: "HollyHR",
-  pluginVersion: "1.0.0",
+  pluginVersion: "1.1.0",
+  changelogDate: "2026-12-05",
   repository: "https://github.com/hollyhr/hollyhr-mcp",
   homepage: "https://www.hollyhr.com",
   endpoint: "https://app.hollyhr.com/api/mcp",
@@ -19,7 +20,11 @@ const expected = Object.freeze({
     "organisation:read",
     "people:read",
     "reference:read",
+    "org_units:read",
+    "employers:read",
+    "working_patterns:read",
     "time_off:read",
+    "documents:read",
     "time_off:write",
     "mcp:write",
     "offline_access",
@@ -277,6 +282,8 @@ export async function validateCursorPlugin(repoRoot) {
       "prepare_api_write",
       "commit_api_write",
       "System Admin",
+      "https://www.hollyhr.com/terms",
+      "https://www.hollyhr.com/privacy",
     ]) {
       if (!readme.includes(fragment)) {
         errors.push(`README is missing ${JSON.stringify(fragment)}`);
@@ -286,7 +293,9 @@ export async function validateCursorPlugin(repoRoot) {
 
   if (
     changelog &&
-    !changelog.includes(`## ${expected.pluginVersion} - 2026-09-21`)
+    !changelog.includes(
+      `## ${expected.pluginVersion} - ${expected.changelogDate}`,
+    )
   ) {
     errors.push(
       `changelog is missing plugin version ${expected.pluginVersion}`,

@@ -42,8 +42,9 @@ request Marketplace re-indexing only from a merged default-branch commit.
 
 `mcp.json` uses a public OAuth client with no client secret. Its registered
 redirects are Cursor's documented web/agent callback and fixed desktop loopback
-callback. Keep its requested scopes equal to the read-first set plus confirmed
-time-off writes and `offline_access`; the client ID is public metadata, while
+callback. Keep its requested scopes equal to every read scope the hosted server
+advertises in its `401` challenge, plus confirmed time-off writes and
+`offline_access`; the client ID is public metadata, while
 every actual grant remains user-specific, consented, revocable and PKCE-bound.
 Do not replace this with a shared bearer token or confidential secret.
 
