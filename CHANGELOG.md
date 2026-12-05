@@ -10,6 +10,8 @@ the Cursor plugin package.
   `employers:read`, `working_patterns:read` and `documents:read`, so the
   team, employer, working-pattern and document tools are no longer refused for
   a missing scope. Writes are unchanged: confirmed time-off actions only.
+  An existing connection keeps its earlier grant: reconnect and approve
+  access to gain the new reads.
 - Link HollyHR's terms of service from the README.
 
 ## 1.0.0 - 2026-09-21
