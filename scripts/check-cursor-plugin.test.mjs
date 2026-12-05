@@ -79,11 +79,15 @@ test("rejects a README without the terms of service link", async () => {
   const readme = await readFile(readmePath, "utf8");
   await writeFile(
     readmePath,
-    readme.replaceAll("https://www.hollyhr.com/terms", ""),
+    readme
+      .split("\n")
+      .filter((line) => !line.startsWith("- Terms:"))
+      .join("\n"),
   );
   assert.ok(
-    (await validateCursorPlugin(root)).some((error) =>
-      error.includes("https://www.hollyhr.com/terms"),
+    (await validateCursorPlugin(root)).some(
+      (error) =>
+        error.startsWith("README is missing") && error.endsWith('/terms"'),
     ),
   );
 });
