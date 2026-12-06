@@ -9,7 +9,11 @@
           "organisation:read",
           "people:read",
           "reference:read",
+          "org_units:read",
+          "employers:read",
+          "working_patterns:read",
           "time_off:read",
+          "documents:read",
           "time_off:write",
           "mcp:write",
           "offline_access"

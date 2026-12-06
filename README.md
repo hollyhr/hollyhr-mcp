@@ -125,6 +125,7 @@ discovery-metadata change.
 
 - Product and integration help: [HollyHR contact](https://www.hollyhr.com/contact)
 - Security disclosures: [SECURITY.md](./SECURITY.md)
+- Terms: [HollyHR terms of service](https://www.hollyhr.com/terms)
 - Privacy: [HollyHR privacy policy](https://www.hollyhr.com/privacy)
 
 This repository contains public discovery documentation and examples. The
