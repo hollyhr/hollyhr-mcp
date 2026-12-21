@@ -4,9 +4,9 @@ The official hosted Model Context Protocol server for HollyHR.
 
 [![Validate discovery metadata](https://github.com/hollyhr/hollyhr-mcp/actions/workflows/check.yml/badge.svg)](https://github.com/hollyhr/hollyhr-mcp/actions/workflows/check.yml)
 
-HollyHR gives UK small and medium-sized organisations a dependable HR record
-that approved AI assistants and agents can read and update safely. API, MCP and
-Ask Holly are normal product capabilities rather than enterprise add-ons.
+HollyHR is HR software for UK small businesses and charities. This connector
+lets people use it from the AI app they already work in. Every HollyHR plan
+includes it, for reading and for changes.
 
 ## Connect
 
@@ -16,19 +16,18 @@ Use this remote MCP URL in any client that supports Streamable HTTP and OAuth:
 https://app.hollyhr.com/api/mcp
 ```
 
-Your client opens HollyHR in a browser so a System Admin can sign in and approve
-the requested scopes. There are no API keys to paste into the MCP client.
+Your client opens HollyHR in a browser, where you sign in with your own account
+and approve the access it asks for. Anyone in the workspace can connect, unless
+a System Admin has narrowed who can. There are no API keys to paste into the MCP
+client.
 
 ### Cursor and Grok Bot
 
-Install **HollyHR** from the Cursor Marketplace at user or project level. The
-same marketplace plugin is available to Cursor's Grok Bot. On first use, choose
-**Authenticate**, sign in to HollyHR in the browser window and approve access
-to the intended organisation.
-
-For local verification before a Marketplace release, clone this repository
-inside `~/.cursor/plugins/local/hollyhr`, reload Cursor and confirm that the
-HollyHR MCP server appears in **Customize**. The plugin contains no executable
+The plugin isn't in the Cursor Marketplace yet. Until it is, clone this
+repository inside `~/.cursor/plugins/local/hollyhr`, reload Cursor and confirm
+that the HollyHR MCP server appears in **Customize**. On first use, choose
+**Authenticate**, sign in to HollyHR in the browser window and approve access to
+the intended organisation. The plugin contains no executable
 runtime, API key or stored HollyHR credential: it points the client to the
 first-party hosted endpoint below and identifies a public, PKCE-only OAuth
 client. The client ID is public metadata, not a credential; no client secret
@@ -48,33 +47,36 @@ generated TypeScript client and versioned OpenAPI contract live in
 also explore the API through HollyHR's
 [public Postman workspace](https://www.postman.com/hollyhr/workspace/hollyhr-public-api~73d93b69-5cda-44a4-b491-db7062f974bd/overview).
 
-## What agents can do
+## What you can do
 
-The deliberately curated MCP surface supports:
+What each person can see and change follows their HollyHR role, what they approve
+when connecting and the workspace's AI-app settings.
 
-- discovering available HollyHR API operations;
-- finding people through approved directory fields;
-- reading individual employment and organisation context;
-- checking time off, balances and reference data;
-- preparing supported writes without changing data; and
-- committing an unchanged prepared write after explicit human confirmation.
+- **Employees** can check and book time off, report sickness, search the
+  policies assigned to them and complete onboarding tasks.
+- **Managers** can also decide the time-off requests waiting for them, and see
+  who's away.
+- **HR Admins and System Admins** can find people and their employment history,
+  check compliance deadlines and run reports. System Admins can also add people
+  and update work records.
 
-Reads are available on every plan. Governed writes are included on Standard and
-Plus. A System Admin must explicitly grant `mcp:write` and every underlying
-write scope. Free workspaces remain read-only.
+Hiring, timesheets, expense claims and performance reviews are done in HollyHR
+itself.
+
+The [server card](https://app.hollyhr.com/.well-known/mcp/server-card.json) lists
+every tool.
 
 ## Write safety
 
 MCP does not turn an AI assistant into an unrestricted administrator.
 
-Every supported write retains HollyHR's normal organisation, plan, scope and
-permission checks. The server then uses a two-step protocol:
+Every change keeps HollyHR's normal organisation, scope and permission checks:
 
-1. `prepare_api_write` validates the request and freezes the exact payload
-   without changing HR data.
-2. A confirmation-capable client shows that action to a human.
-3. `commit_api_write` accepts only the matching, unexpired preparation and
-   records the outcome with request, audit and idempotency evidence.
+1. Each change has its own named tool. The server validates the request and
+   freezes the exact details without changing any HR data.
+2. The client shows those details to the person for approval.
+3. HollyHR saves only that approved change, and records it in the workspace's
+   activity.
 
 HollyHR can remove write tools and advertised write scopes through an emergency
 switch without disabling read access.
@@ -108,11 +110,6 @@ Glama also auto-ingests the official Registry record as a
 [hosted HollyHR connector](https://glama.ai/mcp/connectors/io.github.hollyhr/hollyhr).
 That external profile is a discovery route; its current verification and test
 state are controlled by Glama and should be read on the profile itself.
-
-HollyHR also maintains the
-[HollyHR connector on Smithery](https://smithery.ai/servers/hollyhr/hollyhr)
-under its claimed `hollyhr` namespace. The hosted endpoint and first-party
-Registry identity above remain the canonical connection contract.
 
 ## Maintenance and contributions
 

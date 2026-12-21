@@ -9,7 +9,7 @@ const expected = {
   schema: "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   name: "io.github.hollyhr/hollyhr",
   title: "HollyHR",
-  version: "1.0.0",
+  version: "2.0.0",
   websiteUrl: "https://developers.hollyhr.com/mcp",
   endpoint: "https://app.hollyhr.com/api/mcp",
 };
@@ -45,7 +45,6 @@ for (const [label, url] of [
     "Postman workspace",
     "https://www.postman.com/hollyhr/workspace/hollyhr-public-api~73d93b69-5cda-44a4-b491-db7062f974bd/overview",
   ],
-  ["Smithery connector", "https://smithery.ai/servers/hollyhr/hollyhr"],
 ]) {
   assert.ok(readme.includes(url), `README is missing the ${label} link`);
 }
