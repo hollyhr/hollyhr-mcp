@@ -6,7 +6,8 @@ The official hosted Model Context Protocol server for HollyHR.
 
 HollyHR is HR software for UK small businesses and charities. This connector
 lets people use it from the AI app they already work in. Every HollyHR plan
-includes it, for reading and for changes.
+includes it, for reading and for changes. The connector is in Public Preview;
+HollyHR's REST API v1 is stable.
 
 ## Connect
 
@@ -90,7 +91,7 @@ switch without disabling read access.
   detail and document-file data are not part of the standard MCP projection.
 - Request limits and HR-row ceilings apply in addition to product permissions.
 
-See the [MCP security model](https://developers.hollyhr.com/mcp#security-and-write-confirmation)
+See the [MCP security model](https://developers.hollyhr.com/mcp-protocol#governed-write-safety)
 for the current contract.
 
 ## Discovery
@@ -113,7 +114,7 @@ state are controlled by Glama and should be read on the profile itself.
 
 ## Maintenance and contributions
 
-Paul Gould (`@paulgould`) is the accountable maintainer. See
+The HollyHR maintainers look after this repository. See
 [MAINTENANCE.md](./MAINTENANCE.md) for the review and versioning policy and
 [CONTRIBUTING.md](./CONTRIBUTING.md) before proposing a documentation or
 discovery-metadata change.

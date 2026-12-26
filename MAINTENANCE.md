@@ -2,7 +2,7 @@
 
 ## Ownership
 
-Paul Gould (`@paulgould`) is the accountable maintainer and CODEOWNER. Issues
+The HollyHR maintainers look after this repository. Issues
 are enabled for setup, compatibility and discovery reports.
 
 If the repository receives no human review or public-contract change for 90
